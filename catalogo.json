@@ -118,6 +118,15 @@
       "repo": "https://github.com/Automacoes-Cr2/painel-siconfi.git",
       "entrada": "EXECUTAR.bat",
       "tipo": "janela"
+    },
+    {
+      "id": "organizador-backups",
+      "nome": "Organizador de Backups",
+      "icone": "🗂️",
+      "descricao": "Pega um backup antigo do site de transparência (pasta, ZIP, Google Drive ou cópia do HTTrack, feito antes do toolkit) e deixa no padrão CR2 do toolkit: o Claude classifica cada arquivo na taxonomia e junta os do mesmo processo, escreve um guia do que encontrou (com busca) e responde perguntas sobre o backup e o toolkit. Depois roda os normatizadores do toolkit. O backup antigo não é alterado.",
+      "repo": "https://github.com/Automacoes-Cr2/organizador-backups.git",
+      "entrada": "EXECUTAR.bat",
+      "tipo": "janela"
     }
   ]
 }
