@@ -1157,8 +1157,10 @@ class Central(tk.Tk):
             self.fila.put(("status", "%s foi instalado." % tarefa["nome"]))
         elif acao == "buscar":
             if repos.e_repo(pasta):
+                repos.alinhar_origem(pasta, tarefa["url"])
                 repos.buscar(pasta)
         elif acao == "atualizar":
+            repos.alinhar_origem(pasta, tarefa["url"])
             veio = repos.atualizar(pasta,
                                    guardar_mudancas=bool(tarefa["extra"]))
             # frase sem gênero: o mesmo texto serve para "a Central" e para

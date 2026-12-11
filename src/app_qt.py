@@ -1240,8 +1240,10 @@ class CentralQt(QMainWindow):
             self._avisar_tela(("status", "%s foi instalado." % tarefa["nome"]))
         elif acao == "buscar":
             if repos.e_repo(pasta):
+                repos.alinhar_origem(pasta, tarefa["url"])
                 repos.buscar(pasta)
         elif acao == "atualizar":
+            repos.alinhar_origem(pasta, tarefa["url"])
             veio = repos.atualizar(pasta,
                                    guardar_mudancas=bool(tarefa["extra"]))
             self._avisar_tela((

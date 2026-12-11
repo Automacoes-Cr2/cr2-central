@@ -223,13 +223,26 @@ def conferir_origem(pasta, url):
         raise ErroGit("Esta pasta é um clone de outro repositório:\n\n%s\n\n"
                       "O catálogo espera:\n\n%s"
                       % (atual or "(sem origin)", url))
-    if _limpa(atual) != _limpa(url):
-        # o clone do endereço antigo (antes da organização): passa a apontar
-        # para o novo, que é o mesmo repositório
-        try:
+    alinhar_origem(pasta, url)
+
+
+def alinhar_origem(pasta, url):
+    """Clone do endereço antigo (antes da organização): passa a apontar para
+    o do catálogo, que é o mesmo repositório.
+
+    Roda antes de toda busca e atualização, não só ao adotar uma pasta: o
+    clone instalado antes da mudança ficava preso no endereço antigo, e o
+    redirecionamento do GitHub falhava com "recusou o acesso". Só troca
+    quando é COMPROVADAMENTE o mesmo repositório; nunca levanta.
+    """
+    if not url or not e_repo(pasta):
+        return
+    try:
+        atual = rodar(["remote", "get-url", "origin"], pasta, tempo=20)
+        if _mesmo_repo(atual, url) and _limpa(atual) != _limpa(url):
             rodar(["remote", "set-url", "origin", url], pasta, tempo=20)
-        except ErroGit:
-            pass
+    except ErroGit:
+        pass
 
 
 def endereco_origem(pasta):
